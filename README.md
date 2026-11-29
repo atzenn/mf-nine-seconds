@@ -1,5 +1,7 @@
 # Nine seconds before the deadline
 
+[![make.fun](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600)
+
 An entry for the make.fun bounty
 [`post-x-nine-seconds-before-the-20261129-0600`](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600).
 
