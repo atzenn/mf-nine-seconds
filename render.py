@@ -27,7 +27,11 @@ BADGE = os.path.join(ASSETS, "makefun-badge-9x16.png")
 # rounded box sits at x 160..917, y 1182..1360 of a 1080x1920 frame.
 REFERRAL = "nfz8h4zy"
 FIELD_X = 190        # a little inside the box, clear of the blinking caret
-FIELD_Y = 1228       # baseline area, vertically centred in the 179 px box
+# drawtext's y is the top of the em box, and the glyph ink sits below that, so the
+# text reads high if y is the box top. Measured on the rendered card: at y=1228 the
+# ink landed at 1228..1301, centre 1264, while the box centre is 1270. +6 puts the
+# ink centre on the box centre.
+FIELD_Y = 1234
 FIELD_SIZE = 76
 
 W, H = 1080, 1920
