@@ -170,20 +170,28 @@ def build():
          "-map", "[v]", "-t", str(PARK + FREEZE), "-r", str(FPS),
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", park_b])
 
-    # concat the animation with the official end card, with the referral code
-    # typed into the card's own field
-    final = os.path.join(OUT, "nine-seconds.mp4")
-    txt = os.path.join(OUT, "concat.txt")
-    with open(txt, "w") as fh:
-        fh.write(f"file '{park_b}'\n")
-        fh.write(f"file '{CARD}'\n")
+    # The card leaves its code field empty; the bounty rules require the entrant's
+    # own referral code in that field. Burn the code into the card on its own,
+    # then concat: applying drawtext to the joined file would print the code over
+    # the animation as well.
+    card_code = os.path.join(OUT, "card_code.mp4")
     code = (
         f"drawtext=fontfile={f}:text='{esc(REFERRAL)}':fontcolor=0x111111"
         f":fontsize={FIELD_SIZE}:x={FIELD_X}:y={FIELD_Y}"
     )
-    run([FF, "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", txt,
+    run([FF, "-y", "-v", "error", "-i", CARD,
          "-vf", f"{code},format=yuv420p",
          "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+         "-pix_fmt", "yuv420p", "-r", str(FPS), card_code])
+
+    # concat the animation with the card that now carries the code
+    final = os.path.join(OUT, "nine-seconds.mp4")
+    txt = os.path.join(OUT, "concat.txt")
+    with open(txt, "w") as fh:
+        fh.write(f"file '{park_b}'\n")
+        fh.write(f"file '{card_code}'\n")
+    run([FF, "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", txt,
+         "-c:v", "libx264", "-preset", "medium", "-crf", "18",
          "-pix_fmt", "yuv420p", "-r", str(FPS),
          "-movflags", "+faststart", final])
     return final
