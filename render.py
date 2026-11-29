@@ -34,6 +34,7 @@ W, H = 1080, 1920
 FPS = 30
 PARK = 12.0          # seconds of animation before the end card
 CARD_LEN = 3.0       # the card is 3.0 s
+FREEZE = 0.4         # hold the final animation frame before the end card
 
 # Nine seconds of a clock, then one second of the lock.
 CLOCK_START = 12     # counts 12 .. 0
@@ -157,12 +158,16 @@ def build():
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", park])
 
     # badge over the animation only, gone when the card arrives
+    # The last animation frame is held for FREEZE seconds with tpad so the cut
+    # into the end card is less abrupt; the freeze is part of the animation, so
+    # it still carries the badge and ends before the card is appended.
     park_b = os.path.join(OUT, "park_badge.mp4")
     run([FF, "-y", "-v", "error", "-i", park, "-loop", "1", "-i", BADGE,
          "-filter_complex",
          f"[1:v]scale={int(W*0.18)}:-1[bd];"
-         f"[0:v][bd]overlay=W-w-40:60:enable='lt(t,{PARK})',format=yuv420p[v]",
-         "-map", "[v]", "-t", str(PARK), "-r", str(FPS),
+         f"[0:v][bd]overlay=W-w-40:60:enable='lt(t,{PARK})',"
+         f"tpad=stop_mode=clone:stop_duration={FREEZE},format=yuv420p[v]",
+         "-map", "[v]", "-t", str(PARK + FREEZE), "-r", str(FPS),
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", park_b])
 
     # concat the animation with the official end card, with the referral code
