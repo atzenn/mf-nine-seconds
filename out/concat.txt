@@ -1,0 +1,2 @@
+file '/data/home/mf-entry-postx/out/park_badge.mp4'
+file '/data/home/mf-entry-postx/assets/makefun-card-9x16.mp4'
